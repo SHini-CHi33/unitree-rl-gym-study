@@ -1722,11 +1722,13 @@ Policy 输出 Action
 
 例如：
 
-$$F=ma $$
-
-$$ v_{t+\Delta t}=v_t+a_t\Delta t 
-
-$$$$ x_{t+\Delta t}=x_t+v_{t+\Delta t}\Delta t $$
+$$
+\begin{aligned}
+F &= ma,\\
+v_{t+\Delta t} &= v_t+a_t\Delta t,\\
+x_{t+\Delta t} &= x_t+v_{t+\Delta t}\Delta t.
+\end{aligned}
+$$
 
 这里是简化的物理积分示意，实际机器人还涉及多刚体动力学、关节约束和接触求解。
 
