@@ -70,7 +70,7 @@ const config: QuartzConfig = {
         parseTags: true,
         parseArrows: true,
         parseBlockReferences: true,
-        enableInHtmlEmbed: true,
+        enableInHtmlEmbed: false,
         enableYouTubeEmbed: true,
         enableVideoEmbed: true,
         enableCheckbox: true,
