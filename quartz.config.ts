@@ -50,13 +50,10 @@ const config: QuartzConfig = {
   },
   plugins: {
     transformers: [
-      // 全站数学公式预处理：必须放在其他 Markdown 转换器之前
       NormalizeMath(),
 
       Plugin.FrontMatter(),
       Plugin.CreatedModifiedDate({
-        // you can add 'git' here for last modified from Git
-        // if you do rely on git for dates, ensure defaultDateType is 'modified'
         priority: ["frontmatter", "filesystem"],
       }),
       Plugin.SyntaxHighlighting({

@@ -6,7 +6,6 @@ type Range = {
   end: number
 }
 
-// 判断当前位置是否被反斜杠转义
 function isEscaped(text: string, index: number): boolean {
   let count = 0
   for (let i = index - 1; i >= 0 && text[i] === "\\"; i--) {
@@ -15,7 +14,6 @@ function isEscaped(text: string, index: number): boolean {
   return count % 2 === 1
 }
 
-// 找出行内代码区域，避免处理代码中的 $$
 function getInlineCodeRanges(line: string): Range[] {
   const ranges: Range[] = []
 
@@ -26,9 +24,7 @@ function getInlineCodeRanges(line: string): Range[] {
     }
 
     let runLength = 1
-    while (line[i + runLength] === "`") {
-      runLength++
-    }
+    while (line[i + runLength] === "`") runLength++
 
     let cursor = i + runLength
     let close = -1
@@ -38,9 +34,7 @@ function getInlineCodeRanges(line: string): Range[] {
       if (next === -1) break
 
       let nextRun = 1
-      while (line[next + nextRun] === "`") {
-        nextRun++
-      }
+      while (line[next + nextRun] === "`") nextRun++
 
       if (nextRun === runLength) {
         close = next + nextRun
@@ -68,7 +62,8 @@ function isInsideCode(index: number, ranges: Range[]): boolean {
 }
 
 // --------------------------------------------------
-// HTML 预处理：移除 div 容器内部的空白行
+// HTML 预处理
+// 解决 Day13 中 div 容器内部的空白行问题
 // --------------------------------------------------
 
 function removeBlankLinesInsideDivs(src: string): string {
@@ -78,17 +73,13 @@ function removeBlankLinesInsideDivs(src: string): string {
   let inFrontMatter = lines[0]?.trim() === "---"
   let fenceChar: string | null = null
   let fenceLength = 0
-
-  // 当前嵌套的 div 数量
   let divDepth = 0
-
-  // 是否处于 HTML 注释中
   let inHtmlComment = false
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
 
-    // 保护 YAML Frontmatter
+    // 保留 YAML Frontmatter
     if (i === 0 && inFrontMatter) {
       output.push(line)
       continue
@@ -104,27 +95,25 @@ function removeBlankLinesInsideDivs(src: string): string {
       continue
     }
 
-    // 只有不在 HTML div 内时，才识别 Markdown 代码围栏
-    if (divDepth === 0) {
-      // 保护代码围栏内部的空白行
-      if (fenceChar !== null) {
-        output.push(line)
+    // 在普通 Markdown 区域保护代码围栏
+    if (divDepth === 0 && fenceChar !== null) {
+      output.push(line)
 
-        const closing = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/)
+      const closing = line.match(/^ {0,3}(`{3,}|~{3,})\s*$/)
 
-        if (
-          closing &&
-          closing[1][0] === fenceChar &&
-          closing[1].length >= fenceLength
-        ) {
-          fenceChar = null
-          fenceLength = 0
-        }
-
-        continue
+      if (
+        closing &&
+        closing[1][0] === fenceChar &&
+        closing[1].length >= fenceLength
+      ) {
+        fenceChar = null
+        fenceLength = 0
       }
 
-      // 检查代码围栏开始
+      continue
+    }
+
+    if (divDepth === 0) {
       const opening = line.match(/^ {0,3}(`{3,}|~{3,})/)
 
       if (opening) {
@@ -135,29 +124,22 @@ function removeBlankLinesInsideDivs(src: string): string {
       }
     }
 
-    // HTML 容器内部的空白行会让 CommonMark 结束 HTML Block
-    // 因此只在 div 内删除纯空白行
+    // HTML div 内部的空行会终止 CommonMark HTML Block
     if (divDepth > 0 && line.trim() === "") {
       continue
     }
 
     output.push(line)
 
-    // 在 div 外部保护行内代码中的 <div>
-    const inlineCodeRanges =
-      divDepth === 0 ? getInlineCodeRanges(line) : []
-
-    // 扫描当前行中的 div 标签和 HTML 注释
+    const inlineCodeRanges = getInlineCodeRanges(line)
     let cursor = 0
 
     while (cursor < line.length) {
-      // 如果之前进入了多行 HTML 注释
+      // 处理多行 HTML 注释
       if (inHtmlComment) {
         const commentEnd = line.indexOf("-->", cursor)
 
-        if (commentEnd === -1) {
-          break
-        }
+        if (commentEnd === -1) break
 
         inHtmlComment = false
         cursor = commentEnd + 3
@@ -165,18 +147,15 @@ function removeBlankLinesInsideDivs(src: string): string {
       }
 
       const tagStart = line.indexOf("<", cursor)
+      if (tagStart === -1) break
 
-      if (tagStart === -1) {
-        break
-      }
-
-      // 忽略行内代码中的 HTML
+      // 忽略行内代码中的 HTML 字符串
       if (isInsideCode(tagStart, inlineCodeRanges)) {
         cursor = tagStart + 1
         continue
       }
 
-      // 处理 HTML 注释
+      // 跳过 HTML 注释
       if (line.startsWith("<!--", tagStart)) {
         inHtmlComment = true
         cursor = tagStart + 4
@@ -194,10 +173,10 @@ function removeBlankLinesInsideDivs(src: string): string {
       }
 
       const tag = match[0]
-      const isClosingTag = /^<\s*\//.test(tag)
+      const isClosing = /^<\s*\//.test(tag)
       const isSelfClosing = /\/\s*>$/.test(tag)
 
-      if (isClosingTag) {
+      if (isClosing) {
         divDepth = Math.max(0, divDepth - 1)
       } else if (!isSelfClosing) {
         divDepth++
@@ -214,7 +193,6 @@ function removeBlankLinesInsideDivs(src: string): string {
 // 数学公式预处理
 // --------------------------------------------------
 
-// 找出未转义、且不在行内代码中的 $$
 function getDoubleDollarPositions(
   line: string,
   ranges: Range[],
@@ -228,9 +206,7 @@ function getDoubleDollarPositions(
     }
 
     let runLength = 1
-    while (line[i + runLength] === "$") {
-      runLength++
-    }
+    while (line[i + runLength] === "$") runLength++
 
     if (
       runLength === 2 &&
@@ -246,7 +222,6 @@ function getDoubleDollarPositions(
   return positions
 }
 
-// 查找数学块内部连续的四个美元符号
 function findFourDollars(
   line: string,
   ranges: Range[],
@@ -258,9 +233,7 @@ function findFourDollars(
     }
 
     let runLength = 1
-    while (line[i + runLength] === "$") {
-      runLength++
-    }
+    while (line[i + runLength] === "$") runLength++
 
     if (
       runLength === 4 &&
@@ -276,7 +249,6 @@ function findFourDollars(
   return -1
 }
 
-// 判断一行是否明显是数学表达式
 function looksLikeMath(value: string): boolean {
   return (
     /\\[A-Za-z]+/.test(value) ||
@@ -284,7 +256,6 @@ function looksLikeMath(value: string): boolean {
   )
 }
 
-// 将同一行中完整的 $$公式$$ 转换成 $公式$
 function replacePairsWithInlineMath(
   line: string,
   positions: number[],
@@ -305,12 +276,11 @@ function replacePairsWithInlineMath(
   return result + line.slice(cursor)
 }
 
-// 全站 Markdown 预处理
 function normalizeMathSource(src: string): string {
-  // 先修复 HTML 容器内部的空白行
-  const htmlNormalized = removeBlankLinesInsideDivs(src)
+  // 先处理 HTML 容器，再处理数学公式
+  const normalizedHtml = removeBlankLinesInsideDivs(src)
 
-  const lines = htmlNormalized.split(/\r?\n/)
+  const lines = normalizedHtml.split(/\r?\n/)
   const output: string[] = []
 
   let inMath = false
@@ -364,7 +334,7 @@ function normalizeMathSource(src: string): string {
       continue
     }
 
-    // 暂不改动 HTML 和 SVG 标签所在的行
+    // 不改动 HTML 和 SVG 标签行
     if (/<\/?[A-Za-z][^>]*>/.test(line)) {
       output.push(line)
       continue
@@ -373,7 +343,6 @@ function normalizeMathSource(src: string): string {
     const ranges = getInlineCodeRanges(line)
     const trimmed = line.trim()
 
-    // 数学块内部出现四个连续的 $
     const fourDollarPosition = findFourDollars(line, ranges)
 
     if (inMath && fourDollarPosition !== -1) {
@@ -386,20 +355,17 @@ function normalizeMathSource(src: string): string {
 
     const positions = getDoubleDollarPositions(line, ranges)
 
-    // 独立的 $$：打开或关闭数学块
     if (trimmed === "$$" && positions.length === 1) {
       output.push(line)
       inMath = !inMath
       continue
     }
 
-    // 数学块中，单独一行的 $$$$
     if (trimmed === "$$$$" && inMath) {
       output.push("$$", "", "$$")
       continue
     }
 
-    // 同一行中出现完整的 $$公式$$
     if (
       !inMath &&
       positions.length >= 2 &&
@@ -422,21 +388,18 @@ function normalizeMathSource(src: string): string {
       continue
     }
 
-    // 处理与公式内容黏在一起的开头或结尾 $$
     if (positions.length === 1) {
       const position = positions[0]
       const before = line.slice(0, position)
       const after = line.slice(position + 2)
 
       if (!inMath) {
-        // $$黏在公式开头
         if (!before.trim() && after.trim()) {
           output.push("$$", after)
           inMath = true
           continue
         }
 
-        // $$黏在公式结尾
         if (before.trim() && !after.trim()) {
           const expression = before.trim()
 
@@ -450,14 +413,12 @@ function normalizeMathSource(src: string): string {
           continue
         }
       } else {
-        // 数学块中的公式内容与结束符黏在一起
         if (before.trim() && !after.trim()) {
           output.push(before.trimEnd(), "$$")
           inMath = false
           continue
         }
 
-        // 数学块结束符黏在下一段内容前
         if (!before.trim() && after.trim()) {
           output.push("$$", "", after)
           inMath = false
