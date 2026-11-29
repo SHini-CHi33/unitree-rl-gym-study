@@ -1847,28 +1847,37 @@ decimation = 4
 sim.dt = 0.005
 decimation = 4
 ```
-
 **物理仿真步长：**
 
-$$sim.dt=0.005s$$
+$$
+\text{sim.dt}=0.005\text{ s}
+$$
 
 **每个策略 Action 对应的物理仿真步数：**
 
-$$decimation=4$$
+$$
+\text{decimation}=4
+$$
 
 **策略控制周期：**
 
-$$T_{\text{policy}}=sim.dt\times decimation$$
+$$
+T_{\text{policy}}=\text{sim.dt}\times\text{decimation}
+$$
 
 **物理仿真频率：**
 
-$$f_{\text{physics}}=\frac{1}{sim.dt}=200Hz$$
+$$
+f_{\text{physics}}=\frac{1}{\text{sim.dt}}=200\text{ Hz}
+$$
 
 **策略控制频率：**
 
-$$f_{\text{policy}}
-=\frac{1}{sim.dt\times decimation}
-=50Hz$$
+$$
+f_{\text{policy}}
+=\frac{1}{\text{sim.dt}\times\text{decimation}}
+=50\text{ Hz}
+$$
 
 核心理解：
 
@@ -1882,9 +1891,9 @@ $$f_{\text{policy}}
 
 ---
 
-###### 7. 问：policy需要obs，输出act，只要环境给他obs就开始计算不就好了，为什么需要几步几步的
+###### 7. 问：Policy 需要 obs，输出 act，只要环境给它 obs 就开始计算不就好了，为什么需要几步几步的？
 
-**答：这是把 Policy 输出 Action 和 物理引擎推进时间 当成了同一件事。
+**答：这是把 Policy 输出 Action 和物理引擎推进时间当成了同一件事。**
 
 实际上，它们是两个不同的过程。
 
@@ -1902,9 +1911,9 @@ Policy 输出 Action 之后，机器人什么时候运动？下一次 Observatio
 
 假设机器人现在站在原地。
 
-在 \(t=0\) 时刻：
+在 $t=0$ 时刻：
 
-```
+```text
 环境提供 Observation
         |
         v
@@ -1937,7 +1946,7 @@ Policy 本身不会让机器人运动。它只是输出动作指令。
 
 例如 Policy 输出：
 
-```
+```python
 action = [0.2, -0.3, 0.5, ...]
 ```
 
@@ -1946,17 +1955,11 @@ action = [0.2, -0.3, 0.5, ...]
 机器人究竟会怎样运动，需要物理引擎根据：
 
 - 当前关节角度；
-    
 - 当前关节速度；
-    
 - 关节力矩；
-    
 - 重力；
-    
 - 机器人惯性；
-    
 - 地面接触力；
-    
 
 计算出下一时刻的状态。
 
@@ -1966,7 +1969,7 @@ action = [0.2, -0.3, 0.5, ...]
 
 假设：
 
-```
+```python
 sim.dt = 0.005
 decimation = 4
 ```
@@ -1978,65 +1981,59 @@ decimation = 4
 <h3>时间从 0ms 推进到 20ms</h3>
 
 <div style="background-color: #ebf3fc; padding: 16px; text-align: center; border-radius: 8px;">
-  <p style="font-weight: bold; margin: 0 0 8px 0; color: #333;">0ms：获取 Observation 0</p>
-  <p style="font-weight: bold; font-size: 20px; color: #2a609e; margin: 0;">Policy 输出 Action A</p>
+<p style="font-weight: bold; margin: 0 0 8px 0; color: #333;">0ms：获取 Observation 0</p>
+<p style="font-weight: bold; font-size: 20px; color: #2a609e; margin: 0;">Policy 输出 Action A</p>
 </div>
 
 <div style="text-align: center; margin: 12px 0; color: #666;">
-  <div>↓</div>
-  <div style="font-size: 14px;">Action A 保持不变</div>
+<div>↓</div>
+<div style="font-size: 14px;">Action A 保持不变</div>
 </div>
 
 <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 8px;">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <strong style="font-size: 16px;">Physics Step 1</strong>
-    <span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">0–5ms</span>
-  </div>
-  <div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong style="font-size: 16px;">Physics Step 1</strong>
+<span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">0–5ms</span>
+</div>
+<div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
 </div>
 
 <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 8px;">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <strong style="font-size: 16px;">Physics Step 2</strong>
-    <span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">5–10ms</span>
-  </div>
-  <div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong style="font-size: 16px;">Physics Step 2</strong>
+<span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">5–10ms</span>
+</div>
+<div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
 </div>
 
 <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 8px;">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <strong style="font-size: 16px;">Physics Step 3</strong>
-    <span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">10–15ms</span>
-  </div>
-  <div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong style="font-size: 16px;">Physics Step 3</strong>
+<span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">10–15ms</span>
+</div>
+<div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
 </div>
 
 <div style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <strong style="font-size: 16px;">Physics Step 4</strong>
-    <span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">15–20ms</span>
-  </div>
-  <div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+<strong style="font-size: 16px;">Physics Step 4</strong>
+<span style="background-color: #e6f4ea; color: #1e8e3e; padding: 2px 10px; border-radius: 12px; font-size: 13px;">15–20ms</span>
+</div>
+<div style="color: #666; font-size: 14px; margin-top: 4px;">物理引擎计算动力学，更新机器人状态</div>
 </div>
 
-<div style="text-align: center; margin: 12px 0; color: #666;">
-  ↓
-</div>
+<div style="text-align: center; margin: 12px 0; color: #666;">↓</div>
 
 <div style="background-color: #ebf3fc; padding: 16px; text-align: center; border-radius: 8px;">
-  <p style="font-weight: bold; margin: 0 0 8px 0; color: #333;">20ms：获取新的 Observation 1</p>
-  <p style="font-weight: bold; font-size: 20px; color: #2a609e; margin: 0;">Policy 输出 Action B</p>
+<p style="font-weight: bold; margin: 0 0 8px 0; color: #333;">20ms：获取新的 Observation 1</p>
+<p style="font-weight: bold; font-size: 20px; color: #2a609e; margin: 0;">Policy 输出 Action B</p>
 </div>
-
 
 你看：
 
 - Policy 只调用了两次：Action A 和 Action B。
-    
 - 物理引擎调用了四次，完成了从 0ms 到 20ms 的仿真推进。
-    
 - 四次物理仿真期间，Policy 的 Action A 没有改变。
-    
 
 这里的四步不是让 Policy 等四次，而是让机器人在两次策略决策之间真实地演化 20ms 的模拟时间。
 
@@ -2046,14 +2043,14 @@ decimation = 4
 
 这正是你一开始提出的方案，对应：
 
-```
+```python
 sim.dt = 0.005
 decimation = 1
 ```
 
 此时：
 
-```
+```text
 0ms：Observation 0 → Policy → Action A
                          ↓
                      Physics 1
@@ -2073,13 +2070,13 @@ decimation = 1
 
 两种方案对比如下：
 
-|对比|decimation=1|decimation=4|
-|---|---|---|
-|物理仿真步长|5ms|5ms|
-|策略决策间隔|5ms|20ms|
-|物理仿真频率|200Hz|200Hz|
-|Policy 调用频率|200Hz|50Hz|
-|每次 Action 保持时间|5ms|20ms|
+| 对比 | decimation=1 | decimation=4 |
+|---|---:|---:|
+| 物理仿真步长 | 5ms | 5ms |
+| 策略决策间隔 | 5ms | 20ms |
+| 物理仿真频率 | 200Hz | 200Hz |
+| Policy 调用频率 | 200Hz | 50Hz |
+| 每次 Action 保持时间 | 5ms | 20ms |
 
 所以，你提出的方案完全成立。
 
@@ -2091,19 +2088,19 @@ decimation = 1
 
 假设 Policy 拿到一个 Observation：
 
-```
+```python
 obs = [0.1, 0.2, 0.3, ...]
 ```
 
 输出：
 
-```
+```python
 action = policy(obs)
 ```
 
 现在假设你不调用物理引擎，直接再次调用：
 
-```
+```python
 action = policy(obs)
 ```
 
@@ -2115,23 +2112,33 @@ action = policy(obs)
 
 物理引擎推进时间，本质上就是为了让 Action 对机器人产生实际影响，从而得到新的状态反馈。
 
-###### 7.总结
+###### 7. 总结
 
-***说白了就是，你想让policy获得什么时候的obs，毕竟我们PPO算法过于理论或者说我们在学习强化学习时，用的例子：grid world example过于简单，状态是离散的，实际上我们需要考虑，利用policy采样 $(s_{t},a_{t},r_{t},s_{t+1})$ 中的 $s_{t+1}$ 到底是什么,在物理仿真中，动作没有真正意义上的做完，只能保证做到一定范围，而且，不同动作执行的时间也不同，无法设定一个动态时间，做完某个动作再去拿 $s_{t+1}$，所以选择固定一个时间（5ms一次物理仿真，一次做四步仿真，那么policy的固定时间就是20ms）
+***说白了就是，你想让 Policy 获得什么时候的 obs。毕竟我们 PPO 算法过于理论，或者说我们在学习强化学习时使用的 Grid World Example 过于简单，状态是离散的。实际上，我们需要考虑利用 Policy 采样的 $(s_t,a_t,r_t,s_{t+1})$ 中的 $s_{t+1}$ 到底是什么。***
 
-###### 8.担忧：在PPO中难道不是要求 $(s_{t},a_{t},r_{t},s_{t+1})$，如果我都不能保证动作有没有做完，我怎么知道rt就是at对应的reward，如果每一个动作对应的reward都不能很好的记录，我们怎么利用ppo更新到最优策略
+在物理仿真中，动作没有真正意义上的“做完”，只能保证它在一定时间范围内生效。而且，不同动作实际产生的运动效果也不同，无法简单地设定一个动态时间，等某个动作完全做完再去获取 $s_{t+1}$。
 
-你的担忧很合理，但这里有一个关键概念需要拆开：**“Action 没有执行完成”不等于“这条 transition 的 reward 记录错了”**。PPO 需要的不是“动作完成后的成绩”，而是：
+所以选择固定一个时间：每隔 5ms 进行一次物理仿真，一次策略决策对应四步物理仿真，那么 Policy 的固定决策周期就是 20ms。
+
+###### 8. 担忧：在 PPO 中难道不是要求 $(s_t,a_t,r_t,s_{t+1})$？如果我都不能保证动作有没有做完，我怎么知道 $r_t$ 就是 $a_t$ 对应的 reward？如果每一个动作对应的 reward 都不能很好地记录，我们怎么利用 PPO 更新到最优策略？
+
+你的担忧很合理，但这里有一个关键概念需要拆开：
+
+**“Action 没有执行完成”不等于“这条 Transition 的 Reward 记录错了”。**
+
+PPO 需要的不是“动作完成后的成绩”，而是：
 
 $$
 (s_t,a_t,r_t,s_{t+1},done_t)
 $$
 
-其中 $a_t$ 的语义是：**在从 $t$ 到 $t+\Delta t$ 这段时间内持续生效的控制指令/控制目标**，而不是“一个必须执行到终点的独立任务”。所以它不需要“做完”才有 reward。
+其中 $a_t$ 的语义是：**在从 $t$ 到 $t+\Delta t$ 这段时间内持续生效的控制指令或控制目标**，而不是“一个必须执行到终点的独立任务”。
+
+所以它不需要动作“做完”才有 Reward。
 
 ---
 
-###### 1. PPO 中的 action 不是“任务”，而是“一个控制周期内的决策”
+###### 1. PPO 中的 Action 不是“任务”，而是“一个控制周期内的决策”
 
 在 G1 行走里，Policy 输出的 `action` 通常会被映射成关节目标位置、目标速度或残差动作。它表达的是：
 
@@ -2144,16 +2151,16 @@ $$
 因此一次交互是：
 
 $$
-s_t \xrightarrow{a_t \text{ 持续 } \Delta t} s_{t+1}
+s_t \xrightarrow{a_t\text{ 持续 }\Delta t} s_{t+1}
 $$
 
-然后环境在 $$t+\Delta t$$ 时刻计算：
+然后环境在 $t+\Delta t$ 时刻计算：
 
 $$
 r_t = r(s_t,a_t,s_{t+1})
 $$
 
-注意：**reward 是定义在这个状态转移上的，不是定义在“动作完成事件”上的。**
+注意：**Reward 是定义在这个状态转移上的，不是定义在“动作完成事件”上的。**
 
 在 Unitree 代码里就是：
 
@@ -2163,18 +2170,20 @@ for _ in range(decimation):
     self.gym.set_dof_actuation_force_tensor(...)
     self.gym.simulate(self.sim)
 
-self.post_physics_step()  # 这里 compute_reward() 和 compute_observations()
+self.post_physics_step()  # 这里进行奖励和 Observation 等更新
 ```
 
-`self.actions` 在 4 个物理子步中保持不变，PD 每个子步根据最新关节状态重新算力矩。20ms 后调用 `compute_reward()`，得到 $$r_t$$，再得到 $$s_{t+1}$$。
+`self.actions` 在 4 个物理子步中保持不变，PD 控制器每个子步根据最新关节状态重新计算力矩。20ms 后，环境调用 `compute_reward()`，得到 $r_t$，再生成新的 $s_{t+1}$。
 
 所以这条数据是明确绑定的：
 
 $$
-(s_t,\ a_t,\ r_t,\ s_{t+1})
+(s_t,a_t,r_t,s_{t+1})
 $$
 
-并不是“我不知道 r_t 是不是 a_t 的 reward”。它是：**在 $s_t$ 下选择 $a_t$，让 $a_t$ 生效 20ms，环境演化到 $s_{t+1}$，并返回这段时间对应的奖励 $r_t$。**
+并不是“我不知道 $r_t$ 是不是 $a_t$ 的 Reward”。
+
+它是：**在 $s_t$ 下选择 $a_t$，让 $a_t$ 生效 20ms，环境演化到 $s_{t+1}$，并返回这段时间对应的奖励 $r_t$。**
 
 ---
 
@@ -2194,11 +2203,11 @@ $$
 \tau = K_p(q_{\text{target}}-q_t)-K_d\dot q_t
 $$
 
-20ms 后关节可能只到 0.3，还没到 0.5。那 $$a_t$$ 算执行完了吗？
+20ms 后关节可能只到 0.3，还没到 0.5。那 $a_t$ 算执行完了吗？
 
-按“任务完成”角度看：没完成。  
+按“任务完成”角度看：没完成。
 
-按 RL 控制角度看：**它已经执行完了它该执行的东西——它在 20ms 内作为目标==🔴持续生效==了。**
+按 RL 控制角度看：**它已经执行完了它该执行的东西——它在 20ms 内作为目标持续生效了。**
 
 环境返回的 $r_t$ 不是“关节到 0.5 的奖励”，而可能是：
 
@@ -2213,25 +2222,28 @@ $$
 
 这些奖励是**20ms 后机器人状态和这段转移的函数**，不是“这个动作是否独立完成”的函数。
 
-所以你说“我都不能保证动作有没有做完，我怎么知道 r_t 就是 a_t 对应的 reward”，这里需要把“对应”理解成：
+所以你说“我都不能保证动作有没有做完，我怎么知道 $r_t$ 就是 $a_t$ 对应的 Reward”，这里需要把“对应”理解成：
 
-> $r_t$ 是在 $s_t$ 下执行 $a_t$ 一个控制周期后环境给出的即时反馈。
+> $r_t$ 是在 $s_t$ 下执行 $a_t$ 一个控制周期后，环境给出的即时反馈。
 
 而不是：
 
 > $r_t$ 是 $a_t$ 这个独立任务完成后的唯一因果结果。
 
-RL 从不要求 reward 是某个 action 的唯一因果结果。机器人状态还受重力、惯性、接触、历史动作影响。PPO 估计的是策略梯度：
+RL 从不要求 Reward 是某个 Action 的唯一因果结果。机器人状态还受重力、惯性、接触、历史动作影响。
+
+PPO 估计的是策略梯度：
 
 $$
 \nabla_\theta J(\theta)
 =
-\mathbb E\left[
-\nabla_\theta \log \pi_\theta(a_t|s_t) \hat A_t
+\mathbb{E}\left[
+\nabla_\theta \log \pi_\theta(a_t|s_t)
+\hat A_t
 \right]
 $$
 
-它要求的是：这条轨迹来自当前策略，并且 $a_t$、$s_t$、$r_t$、$s_{t+1}$ 的时间顺序和策略概率记录正确。它不要求“动作完成事件”。
+它要求的是：这条轨迹来自当前策略，并且 $a_t$、$s_t$、$r_t$、$s_{t+1}$ 的时间顺序和策略概率记录正确。它不要求存在一个“动作完成事件”。
 
 ---
 
@@ -2239,56 +2251,83 @@ $$
 
 你的担心在一种情况下是完全正确的：
 
-如果你把 action 定义成：
+如果你把 Action 定义成：
 
 > “完成抬腿任务”
 
-而 reward 定义成：
+而 Reward 定义成：
 
 > “抬腿任务完成后给 1”
 
-那你就必须知道任务何时完成，否则 reward 与 action 的对应关系确实会模糊。这时标准固定步长 MDP 就不够自然，需要用：
+那你就必须知道任务何时完成，否则 Reward 与 Action 的对应关系确实会模糊。
+
+这时，标准固定步长 MDP 就不够自然，需要用：
 
 - Options / 分层强化学习；
-- Semi-Markov Decision Process，SMDP；
+- Semi-Markov Decision Process（SMDP）；
 - 事件触发控制；
 - 或者显式加入“完成信号/终止信号”。
 
-但 Unitree 的行走控制不是这种建模。它的 action 是**周期性持续控制目标**，reward 是每个控制周期根据机器人状态计算的即时项。因此不需要“动作完成”。
+但 Unitree 的行走控制不是这种建模。它的 Action 是**周期性持续控制目标**，Reward 是每个控制周期根据机器人状态计算的即时反馈。因此不需要等待一个独立任务完成。
 
 ---
 
-###### 4. PPO 不要求“每个动作有一个清晰独立的 reward”，它用的是回报和 Advantage
+###### 4. PPO 不要求“每个动作有一个清晰独立的 Reward”，它用的是回报和 Advantage
 
-即使某个 reward 不是单独由 $$a_t$$ 造成，PPO 也能更新。因为它不直接做：
+即使某个 Reward 不是单独由 $a_t$ 造成，PPO 也能更新。
+
+因为它不直接做：
 
 > 这个动作得了 1 分，所以提高它的概率。
 
-它做的是：
+它做的是计算 TD 误差：
 
 $$
 \delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)
 $$
 
-$$
-\hat A_t = \delta_t + \gamma\lambda \delta_{t+1} + \cdots
-$$
-
-然后：
+再通过 GAE 计算优势：
 
 $$
-L^{CLIP} = \mathbb E[
-\min(
-\rho_t \hat A_t,
-\text{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t
-)]
+\hat A_t
+=
+\delta_t
++
+\gamma\lambda\delta_{t+1}
++
+\gamma^2\lambda^2\delta_{t+2}
++\cdots
+$$
+
+然后计算 PPO Clip 目标：
+
+$$
+L^{CLIP}
+=
+\mathbb{E}_t
+\left[
+\min
+\left(
+\rho_t\hat A_t,
+\operatorname{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t
+\right)
+\right]
+$$
+
+其中：
+
+$$
+\rho_t
+=
+\frac{\pi_\theta(a_t|s_t)}
+{\pi_{\theta_{\text{old}}}(a_t|s_t)}
 $$
 
 这里的 $\hat A_t$ 表示：
 
 > 在 $s_t$ 下执行 $a_t$ 后，实际观察到的后续回报，相对于 Critic 基线 $V(s_t)$ 好多少。
 
-所以即使“左脚落地成功”的奖励出现在后面几步，GAE 也会把==🔴后续奖励向前传播==，做信用分配。
+所以即使“左脚落地成功”的奖励出现在后面几步，GAE 也会把**后续奖励向前传播**，进行信用分配。
 
 ---
 
@@ -2297,25 +2336,32 @@ $$
 固定 `decimation=4`、`sim.dt=0.005` 后：
 
 $$
-\Delta t = 4 \times 0.005 = 0.02\text{s}
+\Delta t = 4\times0.005=0.02\text{ s}
 $$
 
 每次 PPO 交互就是：
 
 $$
-s_t \rightarrow a_t \rightarrow \text{20ms 物理演化} \rightarrow r_t,s_{t+1}
+s_t
+\rightarrow a_t
+\rightarrow \text{20 ms 物理演化}
+\rightarrow r_t,s_{t+1}
 $$
 
 这使得：
 
-- 每条 transition 的时间间隔一致；
+- 每条 Transition 的时间间隔一致；
 - $\gamma$ 的折扣尺度一致；
-- reward scale 可以按 `dt` 缩放；
+- Reward Scale 可以按 `dt` 缩放；
 - 4096 个并行环境容易同步；
-- PPO 的 rollout 数据组织简单；
+- PPO 的 Rollout 数据组织简单；
 - GAE 的时间步定义清晰。
 
-这不是说“物理引擎只能 20ms 算一次”。物理引擎仍然 5ms 算一次，PD 也 5ms 更新一次。`decimation=4` 只是说：**Policy 每 20ms 决策一次，环境每 20ms 返回一次 observation 和 reward。**
+这不是说“物理引擎只能 20ms 算一次”。
+
+物理引擎仍然每 5ms 算一次，PD 控制器也每 5ms 更新一次。
+
+`decimation=4` 只是说：**Policy 每 20ms 决策一次，环境每 20ms 返回一次 Observation 和 Reward。**
 
 ---
 
@@ -2325,8 +2371,14 @@ $$
 
 > **Action 执行完成 ≠ 控制周期结束；控制周期结束 ≠ 机器人动作完成。**
 
-PPO 记录的是：$(s_t,a_t,r_t,s_{t+1})$
+PPO 记录的是：
 
-其中 $a_t$ 是“20ms 内持续生效的控制目标”，$r_t$ 是这段状态转移的即时反馈。它不需要 $a_t$ 是一个“做完的任务”。  
+$$
+(s_t,a_t,r_t,s_{t+1})
+$$
 
-如果你把 action 理解成“独立任务”，你的担心完全成立；但一旦把 action 理解成“让这个动作持续20ms”，而reward就是"==🔴这个动作持续20ms后产生的奖励=="，这个矛盾就消失了。
+其中 $a_t$ 是“20ms 内持续生效的控制目标”，$r_t$ 是这段状态转移的即时反馈。
+
+它不需要 $a_t$ 是一个“做完的任务”。
+
+如果你把 Action 理解成“独立任务”，你的担心完全成立；但一旦把 Action 理解成“让这个动作持续 20ms”，而 Reward 就是**这个控制目标持续生效 20ms 后，环境根据状态转移给出的奖励**，这个矛盾就消失了。
