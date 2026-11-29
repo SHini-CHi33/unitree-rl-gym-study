@@ -1,5 +1,7 @@
+
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import { NormalizeMath } from "./custom-plugins/normalize-math"
 
 /**
  * Quartz 4.0 Configuration
@@ -48,6 +50,9 @@ const config: QuartzConfig = {
   },
   plugins: {
     transformers: [
+      // 全站数学公式预处理：必须放在其他 Markdown 转换器之前
+      NormalizeMath(),
+
       Plugin.FrontMatter(),
       Plugin.CreatedModifiedDate({
         // you can add 'git' here for last modified from Git

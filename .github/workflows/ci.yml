@@ -1,3 +1,4 @@
+
 name: Deploy to GitHub pages
 
 concurrency:
@@ -23,12 +24,20 @@ jobs:
           submodules: 'true'
           fetch-depth: 0
 
-      # 复制配置文件、笔记和个人图标
+      # 复制配置文件、笔记、自定义插件和个人图标
       - name: Apply configurations
         run: |
+          # 复制 Quartz 配置文件
           cp quartz.config.ts quartz
           cp quartz.layout.ts quartz
+
+          # 复制 Markdown 笔记
           cp -rf content/* quartz/content/
+
+          # 复制自定义公式预处理插件
+          test -f custom-plugins/normalize-math.ts
+          mkdir -p quartz/custom-plugins
+          cp -f custom-plugins/normalize-math.ts quartz/custom-plugins/normalize-math.ts
 
           # 检查父仓库中的个人图标
           test -f site-assets/icon.png
