@@ -1,32 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
-<rect width="1440" height="1000" fill="#faf8f8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#faf8f8"/>
 <g font-family="Arial,'Microsoft YaHei','Noto Sans CJK SC',sans-serif">
-<text x="720" y="72" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="3" fill="#888">CODE READING · REINFORCEMENT LEARNING · HUMANOID ROBOTICS</text>
-<text x="720" y="145" text-anchor="middle" font-size="44" font-weight="700" fill="#2b2b2b">Unitree 机器人强化学习源码精读与学习平台</text>
-<text x="720" y="190" text-anchor="middle" font-size="24" font-style="italic" fill="#f97316">Research Platform on Unitree RL-Gym</text>
-<text x="720" y="225" text-anchor="middle" font-size="17" fill="#666">作者：田淞文 · 西安交通大学 数学与统计学院</text>
-<rect x="56" y="265" width="1328" height="184" rx="12" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/>
-<path d="M58 277 Q58 265 70 265 H72 V449 H70 Q58 449 58 437 Z" fill="#f97316"/>
-<text x="92" y="315" font-size="26" font-weight="700" fill="#f97316">关于本笔记</text>
-<text x="92" y="360" font-size="19" fill="#555">围绕 Unitree G1 与官方 Unitree RL-Gym，系统整理训练入口、机器人模型、Observation / Action、</text>
-<text x="92" y="391" font-size="19" fill="#555">PD 控制、RSL-RL、PPO、LSTM 与实验设计的源码阅读笔记，逐步从运行工程走向解释机制、</text>
-<text x="92" y="422" font-size="19" fill="#555">修改配置并验证实验。</text>
-<g font-size="16" font-weight="600">
-<rect x="92" y="466" width="160" height="36" rx="7" fill="#fff1e9" stroke="#fdba8a"/><text x="172" y="490" text-anchor="middle" fill="#ea580c">Embodied AI</text>
-<rect x="266" y="466" width="132" height="36" rx="7" fill="#fff1e9" stroke="#fdba8a"/><text x="332" y="490" text-anchor="middle" fill="#ea580c">强化学习</text>
-<rect x="412" y="466" width="138" height="36" rx="7" fill="#fff1e9" stroke="#fdba8a"/><text x="481" y="490" text-anchor="middle" fill="#ea580c">Unitree G1</text>
-<rect x="564" y="466" width="88" height="36" rx="7" fill="#fff1e9" stroke="#fdba8a"/><text x="608" y="490" text-anchor="middle" fill="#ea580c">PPO</text>
-<rect x="666" y="466" width="126" height="36" rx="7" fill="#fff1e9" stroke="#fdba8a"/><text x="729" y="490" text-anchor="middle" fill="#ea580c">Sim2Sim</text>
+<text x="800" y="48" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" fill="#888">CODE READING · REINFORCEMENT LEARNING · HUMANOID ROBOTICS</text>
+<text x="800" y="108" text-anchor="middle" font-size="40" font-weight="700" fill="#2b2b2b">Unitree 机器人强化学习源码精读与学习平台</text>
+<text x="800" y="151" text-anchor="middle" font-size="22" font-style="italic" fill="#f97316">Research Platform on Unitree RL-Gym</text>
+<text x="800" y="183" text-anchor="middle" font-size="16" fill="#666">作者：田淞文 · 西安交通大学 数学与统计学院</text>
+<rect x="60" y="208" width="1480" height="144" rx="11" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/>
+<path d="M62 220 Q62 208 74 208 H76 V352 H74 Q62 352 62 340 Z" fill="#f97316"/>
+<text x="96" y="250" font-size="23" font-weight="700" fill="#f97316">关于本笔记</text>
+<text x="96" y="285" font-size="17" fill="#555">围绕 Unitree G1 与官方 Unitree RL-Gym，系统整理训练入口、机器人模型、Observation / Action、PD 控制、</text>
+<text x="96" y="313" font-size="17" fill="#555">RSL-RL、PPO、LSTM 与实验设计的源码阅读笔记，逐步从运行工程走向解释机制、修改配置并验证实验。</text>
+<g font-size="14" font-weight="600">
+<rect x="96" y="324" width="140" height="26" rx="6" fill="#fff1e9" stroke="#fdba8a"/><text x="166" y="342" text-anchor="middle" fill="#ea580c">Embodied AI</text>
+<rect x="248" y="324" width="116" height="26" rx="6" fill="#fff1e9" stroke="#fdba8a"/><text x="306" y="342" text-anchor="middle" fill="#ea580c">强化学习</text>
+<rect x="376" y="324" width="128" height="26" rx="6" fill="#fff1e9" stroke="#fdba8a"/><text x="440" y="342" text-anchor="middle" fill="#ea580c">Unitree G1</text>
+<rect x="516" y="324" width="78" height="26" rx="6" fill="#fff1e9" stroke="#fdba8a"/><text x="555" y="342" text-anchor="middle" fill="#ea580c">PPO</text>
+<rect x="606" y="324" width="112" height="26" rx="6" fill="#fff1e9" stroke="#fdba8a"/><text x="662" y="342" text-anchor="middle" fill="#ea580c">Sim2Sim</text>
 </g>
-<text x="56" y="565" font-size="32" font-weight="700" fill="#2b2b2b">目录 / Contents</text><path d="M56 582 H1384" stroke="#f97316" stroke-width="3"/>
-<!-- Cards -->
+<text x="60" y="390" font-size="27" font-weight="700" fill="#2b2b2b">目录 / Contents</text><path d="M60 402 H1540" stroke="#f97316" stroke-width="3"/>
+<!-- Two-column content grid, matching the study homepage -->
 <g>
-<rect x="56" y="608" width="420" height="150" rx="9" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M58 618 V748" stroke="#f97316" stroke-width="6"/><text x="86" y="642" font-size="14" font-weight="700" letter-spacing="2" fill="#f97316">OVERVIEW</text><text x="86" y="678" font-size="22" font-weight="700" fill="#2b2b2b">总览与基础 / Overview</text><text x="86" y="711" font-size="16" fill="#555">学习路线与阅读机器人强化学习源码的前置知识</text><text x="86" y="740" font-size="14" font-style="italic" fill="#888">Roadmap · RL fundamentals</text>
-<rect x="510" y="608" width="420" height="150" rx="9" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M512 618 V748" stroke="#f97316" stroke-width="6"/><text x="540" y="642" font-size="14" font-weight="700" letter-spacing="2" fill="#f97316">STAGE I · DAY 1–7</text><text x="540" y="678" font-size="22" font-weight="700" fill="#2b2b2b">环境与控制系统</text><text x="540" y="711" font-size="16" fill="#555">训练入口、G1 模型、观测、动作、PD 控制与奖励</text><text x="540" y="740" font-size="14" font-style="italic" fill="#888">Observation · Action · PD · Reward</text>
-<rect x="964" y="608" width="420" height="150" rx="9" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M966 618 V748" stroke="#f97316" stroke-width="6"/><text x="994" y="642" font-size="14" font-weight="700" letter-spacing="2" fill="#f97316">STAGE II · DAY 8–11</text><text x="994" y="678" font-size="22" font-weight="700" fill="#2b2b2b">RSL-RL 与 PPO</text><text x="994" y="711" font-size="16" fill="#555">Rollout、GAE、Actor-Critic、PPO 更新与 LSTM</text><text x="994" y="740" font-size="14" font-style="italic" fill="#888">Rollout · GAE · Actor-Critic · LSTM</text>
-<rect x="56" y="780" width="420" height="150" rx="9" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M58 790 V920" stroke="#f97316" stroke-width="6"/><text x="86" y="814" font-size="14" font-weight="700" letter-spacing="2" fill="#f97316">STAGE III · DAY 12–13</text><text x="86" y="850" font-size="22" font-weight="700" fill="#2b2b2b">自主修改与实验</text><text x="86" y="883" font-size="16" fill="#555">Baseline、Reward 单因素调整与指标分析</text><text x="86" y="912" font-size="14" font-style="italic" fill="#888">Baseline · Reward ablation · TensorBoard</text>
-<rect x="510" y="780" width="420" height="150" rx="9" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M512 790 V920" stroke="#f97316" stroke-width="6"/><text x="540" y="814" font-size="14" font-weight="700" letter-spacing="2" fill="#f97316">STAGE IV · ROADMAP</text><text x="540" y="850" font-size="22" font-weight="700" fill="#2b2b2b">Sim2Sim 与部署</text><text x="540" y="883" font-size="16" fill="#555">Checkpoint、MuJoCo 仿真与接口对齐</text><text x="540" y="912" font-size="14" font-style="italic" fill="#888">Play · Sim2Sim · MuJoCo</text>
-<rect x="964" y="780" width="420" height="150" rx="9" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M966 790 V920" stroke="#f97316" stroke-width="6"/><text x="994" y="814" font-size="14" font-weight="700" letter-spacing="2" fill="#f97316">STAGE V · ROADMAP</text><text x="994" y="850" font-size="22" font-weight="700" fill="#2b2b2b">项目整理与复盘</text><text x="994" y="883" font-size="16" fill="#555">系统架构、关键代码、实验复盘与文档</text><text x="994" y="912" font-size="14" font-style="italic" fill="#888">Architecture · Reproducibility</text>
+<rect x="60" y="420" width="720" height="132" rx="8" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M62 431 V541" stroke="#f97316" stroke-width="6"/><text x="90" y="449" font-size="13" font-weight="700" letter-spacing="2" fill="#f97316">OVERVIEW</text><text x="90" y="482" font-size="20" font-weight="700" fill="#2b2b2b">总览与基础 / Overview</text><text x="90" y="513" font-size="15" fill="#555">学习路线表格，以及阅读机器人强化学习源码需要的前置知识。</text><text x="90" y="537" font-size="13" font-style="italic" fill="#888">Roadmap · RL fundamentals</text>
+<rect x="820" y="420" width="720" height="132" rx="8" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M822 431 V541" stroke="#f97316" stroke-width="6"/><text x="850" y="449" font-size="13" font-weight="700" letter-spacing="2" fill="#f97316">STAGE I · DAY 1–7</text><text x="850" y="482" font-size="20" font-weight="700" fill="#2b2b2b">环境与控制系统</text><text x="850" y="513" font-size="15" fill="#555">训练入口、G1 模型、观测、动作、PD 控制、奖励与 Episode 生命周期。</text><text x="850" y="537" font-size="13" font-style="italic" fill="#888">Observation · Action · PD Controller · Reward</text>
+<rect x="60" y="568" width="720" height="132" rx="8" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M62 579 V689" stroke="#f97316" stroke-width="6"/><text x="90" y="597" font-size="13" font-weight="700" letter-spacing="2" fill="#f97316">STAGE II · DAY 8–11</text><text x="90" y="630" font-size="20" font-weight="700" fill="#2b2b2b">RSL-RL 与 PPO</text><text x="90" y="661" font-size="15" fill="#555">Rollout、GAE、Actor-Critic、PPO 更新流程与 LSTM 记忆机制。</text><text x="90" y="685" font-size="13" font-style="italic" fill="#888">Rollout · GAE · Actor-Critic · LSTM</text>
+<rect x="820" y="568" width="720" height="132" rx="8" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M822 579 V689" stroke="#f97316" stroke-width="6"/><text x="850" y="597" font-size="13" font-weight="700" letter-spacing="2" fill="#f97316">STAGE III · DAY 12–13</text><text x="850" y="630" font-size="20" font-weight="700" fill="#2b2b2b">自主修改与实验</text><text x="850" y="661" font-size="15" fill="#555">Baseline、Reward 单因素调整、训练曲线与指标分析。</text><text x="850" y="685" font-size="13" font-style="italic" fill="#888">Baseline · Reward ablation · TensorBoard</text>
+<rect x="60" y="716" width="720" height="132" rx="8" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M62 727 V837" stroke="#f97316" stroke-width="6"/><text x="90" y="745" font-size="13" font-weight="700" letter-spacing="2" fill="#f97316">STAGE IV · ROADMAP</text><text x="90" y="778" font-size="20" font-weight="700" fill="#2b2b2b">Sim2Sim 与部署</text><text x="90" y="809" font-size="15" fill="#555">Checkpoint、策略推理、MuJoCo 仿真与接口对齐。</text><text x="90" y="833" font-size="13" font-style="italic" fill="#888">Play · Sim2Sim · MuJoCo</text>
+<rect x="820" y="716" width="720" height="132" rx="8" fill="#f5f4f3" stroke="#e5e5e5" stroke-width="2"/><path d="M822 727 V837" stroke="#f97316" stroke-width="6"/><text x="850" y="745" font-size="13" font-weight="700" letter-spacing="2" fill="#f97316">STAGE V · ROADMAP</text><text x="850" y="778" font-size="20" font-weight="700" fill="#2b2b2b">项目整理与复盘</text><text x="850" y="809" font-size="15" fill="#555">系统架构、关键代码讲解、实验复盘与文档整理。</text><text x="850" y="833" font-size="13" font-style="italic" fill="#888">Architecture · Reproducibility · Documentation</text>
 </g>
-<text x="720" y="974" font-size="14" text-anchor="middle" fill="#999">© 2026 田淞文 · Unitree 机器人强化学习源码精读与学习平台</text>
+<text x="800" y="879" font-size="13" text-anchor="middle" fill="#999">© 2026 田淞文 · Unitree 机器人强化学习源码精读与学习平台</text>
 </g></svg>
